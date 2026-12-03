@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>CMMS Hospital General Puyo - Gestión de Mantenimiento</title>
-    <!-- Seguridad Web, Privacidad de Origen y Control de Caché (Compatible con GitHub Pages / Cloudflare Pages) -->
+    <!-- Seguridad Web, Privacidad de Origen y Control de Caché para GitHub Pages -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
@@ -12,11 +12,9 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="robots" content="noindex, nofollow">
     <script>
-        // Protección Anti-Clickjacking (impide incrustar el sistema dentro de iframes externos)
         if (window.top !== window.self) {
             try { window.top.location = window.self.location; } catch (_) {}
         }
-        // Fuerza conexión HTTPS cifrada en producción (necesario para habilitar Cámara QR en celulares)
         if (location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
             location.replace('https:' + window.location.href.substring(window.location.protocol.length));
         }
@@ -212,7 +210,6 @@
 
         <!-- TAB 1: DASHBOARD -->
         <section id="tab-dashboard" class="tab-content active space-y-5">
-            <!-- Banner Ejecutivo de Bienvenida -->
             <div class="bg-gradient-to-r from-brand-900 via-brand-700 to-sky-700 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div class="space-y-1">
                     <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold text-sky-100">
@@ -231,7 +228,7 @@
                 </div>
             </div>
 
-            <!-- Tarjetas KPI Interactivas con Barras de Progreso -->
+            <!-- Tarjetas KPI Interactivas -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 <div onclick="switchTab('assets')" class="cursor-pointer bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 hover:border-brand-400 shadow-sm hover:shadow transition flex flex-col justify-between gap-3">
                     <div class="flex items-center justify-between gap-2">
@@ -302,7 +299,7 @@
                 </div>
             </div>
 
-            <!-- Centro de Acciones Rápidas Organizado en 2 Bloques -->
+            <!-- Centro de Acciones Rápidas -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
@@ -429,7 +426,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <h2 class="text-lg font-bold text-slate-900">Inventario General de Activos</h2>
-                        <p class="text-xs text-slate-500">Hojas de vida, etiquetas QR A4 y programación preventiva.</p>
+                        <p class="text-xs text-slate-500">Hojas de vida, familias / sistemas de equipos, etiquetas QR A4 y programación preventiva.</p>
                     </div>
                     <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
                         <button onclick="openAssetModal()" id="assets-btn-new" class="px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold shadow transition flex items-center justify-center gap-1.5">
@@ -447,8 +444,8 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 bg-slate-50/80 p-3 rounded-xl border border-slate-200/80">
-                    <div><input type="text" id="asset-search-input" oninput="renderAssets()" placeholder="🔍 Buscar por código, nombre, sububicación..." class="w-full px-3 py-2.5 sm:py-2 bg-white border border-slate-300 rounded-xl text-xs outline-none"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 bg-slate-50/80 p-3 rounded-xl border border-slate-200/80">
+                    <div><input type="text" id="asset-search-input" oninput="renderAssets()" placeholder="🔍 Buscar código, equipo, sububicación, rol..." class="w-full px-3 py-2.5 sm:py-2 bg-white border border-slate-300 rounded-xl text-xs outline-none"></div>
                     <div>
                         <select id="asset-filter-category" onchange="renderAssets()" class="w-full px-3 py-2.5 sm:py-2 bg-white border border-slate-300 rounded-xl text-xs outline-none">
                             <option value="">Todas las Categorías</option>
@@ -457,6 +454,11 @@
                         </select>
                     </div>
                     <div><select id="asset-filter-location" onchange="renderAssets()" class="w-full px-3 py-2.5 sm:py-2 bg-white border border-slate-300 rounded-xl text-xs outline-none"><option value="">Todas las Áreas</option></select></div>
+                    <div>
+                        <select id="asset-filter-family" onchange="renderAssets()" class="w-full px-3 py-2.5 sm:py-2 bg-indigo-50/80 border border-indigo-300 rounded-xl text-xs font-semibold text-indigo-950 outline-none">
+                            <option value="">🔗 Todas las Familias / Sistemas</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="overflow-x-auto pt-2 rounded-xl border border-slate-200">
@@ -464,7 +466,7 @@
                         <thead>
                             <tr class="bg-slate-50 text-slate-600 uppercase tracking-wider border-b border-slate-200 text-[10px]">
                                 <th class="pl-2 pr-1 py-2 w-1 whitespace-nowrap">Código</th>
-                                <th class="px-2 py-2">Equipo</th>
+                                <th class="px-2 py-2">Equipo / Familia</th>
                                 <th class="px-1.5 py-2 w-1 text-center">Cat.</th>
                                 <th class="px-2 py-2">Marca / Modelo</th>
                                 <th class="px-2 py-2">Serie</th>
@@ -558,7 +560,7 @@
                     </div>
                 </div>
 
-                <!-- PANEL DE IMPRESIÓN DE OTs POR UBICACIÓN (1 O MÁS UBICACIONES) -->
+                <!-- PANEL DE IMPRESIÓN DE OTs POR UBICACIÓN -->
                 <div id="wo-tab-print-by-location-panel" class="hidden p-4 bg-teal-50/90 border-2 border-teal-500 rounded-2xl space-y-3 shadow-md">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-teal-200">
                         <div>
@@ -831,7 +833,7 @@
                     </div>
                     <div>
                         <h3 id="asset-modal-title" class="font-bold text-white text-base sm:text-lg leading-tight">Registrar Equipo Médico / Mecánico</h3>
-                        <p class="text-xs text-slate-300">Complete la ficha técnica, ubicación exacta, custodia y programación preventiva del activo.</p>
+                        <p class="text-xs text-slate-300">Complete la ficha técnica, ubicación exacta, familia de sistema, custodia y programación preventiva del activo.</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeModal('asset-modal')" class="px-3 py-2 rounded-xl bg-brand-800 hover:bg-brand-700 text-slate-200 hover:text-white border border-brand-600 flex items-center gap-1.5 text-xs font-semibold transition" aria-label="Cerrar ventana">
@@ -854,8 +856,8 @@
                                 <input type="text" id="asset-code" placeholder="Ej. MED-101 (Auto si vacío)" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white outline-none transition">
                             </div>
                             <div class="sm:col-span-2">
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nombre del Equipo *</label>
-                                <input type="text" id="asset-name" placeholder="Ej. Monitor Multiparámetros" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white outline-none transition" required>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nombre del Equipo / Sistema *</label>
+                                <input type="text" id="asset-name" placeholder="Ej. Monitor Multiparámetros / Motocompresor #1" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white outline-none transition" required>
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Categoría Técnica *</label>
@@ -914,6 +916,40 @@
                             <div>
                                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Fecha Último Mant. *</label>
                                 <input type="date" id="asset-start-date" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white outline-none transition" required>
+                            </div>
+                        </div>
+
+                        <!-- BLOQUE DE FAMILIA / SISTEMA DE EQUIPOS -->
+                        <div class="pt-4 border-t border-slate-200 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-indigo-950 flex items-center gap-2">
+                                    <i class="fa-solid fa-diagram-project text-indigo-600"></i> Familia / Sistema de Equipos (Jerarquía Padre ↔ Sub-equipos)
+                                </span>
+                                <span class="text-[11px] text-slate-500">Opcional • Ej. Central Neumática → Motocompresores 1, 2, 3 o HVAC → Condensadora → Manejadoras / Fancoils</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-indigo-50/70 p-4 rounded-2xl border border-indigo-200">
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-indigo-950 mb-1.5">Pertenece a Sistema / Equipo Padre</label>
+                                    <select id="asset-parent-id" class="w-full px-3.5 py-2.5 bg-white border border-indigo-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                                        <option value="">-- Equipo Independiente / Sistema Principal --</option>
+                                    </select>
+                                    <p class="text-[11px] text-indigo-800/80 mt-1">Déjelo vacío si es un equipo independiente o el sistema maestro principal.</p>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-indigo-950 mb-1.5">Rol / Función dentro del Sistema <span class="font-normal text-indigo-700">(Opcional)</span></label>
+                                    <input type="text" id="asset-system-role" list="system-roles-datalist" placeholder="Ej. Motocompresor #1 / Condensadora Principal / Manejadora UMA / Fancoil" class="w-full px-3.5 py-2.5 bg-white border border-indigo-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                                    <datalist id="system-roles-datalist">
+                                        <option value="Sistema Principal">
+                                        <option value="Motocompresor #1">
+                                        <option value="Motocompresor #2">
+                                        <option value="Motocompresor #3">
+                                        <option value="Condensadora Principal">
+                                        <option value="Condensadora Secundaria">
+                                        <option value="Unidad Manejadora (UMA)">
+                                        <option value="Fancoil">
+                                    </datalist>
+                                    <p class="text-[11px] text-indigo-800/80 mt-1">Identifica la función específica de este componente en su familia.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1043,7 +1079,7 @@
                         <input type="date" id="wo-date" class="w-full px-3 py-2 bg-slate-50 border rounded-xl text-xs outline-none" required>
                     </div>
 
-                    <!-- FICHA DE UBICACIÓN Y SUBUBICACIÓN DEL EQUIPO EN LA OT -->
+                    <!-- FICHA DE UBICACIÓN, SUBUBICACIÓN Y FAMILIA DEL EQUIPO EN LA OT -->
                     <div class="sm:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-sky-50/70 p-3 rounded-xl border border-sky-200">
                         <div>
                             <label class="block text-[10px] font-bold uppercase tracking-wider text-sky-900 mb-1">📍 Ubicación / Servicio del Equipo</label>
@@ -1052,6 +1088,9 @@
                         <div>
                             <label class="block text-[10px] font-bold uppercase tracking-wider text-sky-900 mb-1">📌 Sububicación / Punto Exacto <span class="text-sky-600 font-normal">(Editable si fue reubicado)</span></label>
                             <input type="text" id="wo-sublocation" list="sublocations-datalist" placeholder="Ej. Cama 4 / Quirófano 2 / Consultorio 3 (Opcional)" class="w-full px-3 py-2 bg-white border border-sky-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-brand-500 outline-none">
+                        </div>
+                        <div id="wo-asset-family-banner" class="hidden sm:col-span-2 p-2 bg-indigo-50 border border-indigo-200 rounded-xl text-xs text-indigo-950 font-semibold flex items-center justify-between gap-2">
+                            <span id="wo-asset-family-text"></span>
                         </div>
                     </div>
 
@@ -1161,7 +1200,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200">
                 <div>
                     <h3 id="ls-title" class="font-bold text-slate-900 text-lg">Hoja de Vida Institucional del Equipo</h3>
-                    <p class="text-xs text-slate-500">Expediente técnico e historial cronológico.</p>
+                    <p class="text-xs text-slate-500">Expediente técnico, jerarquía de familia/sistema e historial cronológico.</p>
                 </div>
                 <div class="flex items-center gap-2">
                     <button onclick="closeModal('life-sheet-modal')" class="text-slate-400 hover:text-slate-600 ml-2"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -1219,7 +1258,7 @@
                 <h3 class="font-bold text-slate-900 text-base">Cargar Equipos desde Excel (CSV)</h3>
                 <button onclick="closeModal('bulk-import-modal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <p class="text-xs text-slate-600 shrink-0">Seleccione su archivo <strong>.CSV</strong> con columnas: <code class="bg-slate-100 px-1 rounded">Codigo, Nombre, Categoria, Marca, Modelo, Serie, Ubicacion, Sububicacion, Custodio, Frecuencia, FechaInicio</code>.</p>
+            <p class="text-xs text-slate-600 shrink-0">Seleccione su archivo <strong>.CSV</strong> con columnas: <code class="bg-slate-100 px-1 rounded">Codigo, Nombre, Categoria, Marca, Modelo, Serie, Ubicacion, Sububicacion, Custodio, Frecuencia, FechaInicio, CodigoPadre, RolSistema</code>.</p>
             <div class="shrink-0"><input type="file" id="csv-file-input" accept=".csv,.txt" class="w-full text-xs text-slate-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:bg-brand-50 file:text-brand-700"></div>
 
             <!-- FILTRO DE ACTIVOS REPETIDOS EN CARGA MASIVA -->
@@ -1638,7 +1677,6 @@
                 ctx.lineWidth = size * 0.025;
                 ctx.stroke();
 
-                // Cruz Médica Blanca
                 ctx.fillStyle = '#ffffff';
                 const cw = size * 0.16;
                 const cl = size * 0.46;
@@ -1647,7 +1685,6 @@
                 ctx.fillRect(cx - cw / 2, cy - cl / 2, cw, cl);
                 ctx.fillRect(cx - cl / 2, cy - cw / 2, cl, cw);
 
-                // Línea de Pulso Biomédico
                 ctx.strokeStyle = '#38bdf8';
                 ctx.lineWidth = size * 0.032;
                 ctx.lineCap = 'round';
@@ -1662,7 +1699,6 @@
                 ctx.lineTo(size * 0.82, cy);
                 ctx.stroke();
 
-                // Texto HGP CMMS
                 ctx.fillStyle = '#e0f2fe';
                 ctx.font = `bold ${Math.round(size * 0.095)}px Inter, Arial, sans-serif`;
                 ctx.textAlign = 'center';
@@ -1716,10 +1752,10 @@
             rtdbUrl: '',
             updatedAt: 0,
             assets: [
-                { id: 'MED-001', code: 'MED-001', name: 'Monitor de Signos Vitales', category: 'MED', brand: 'Mindray', model: 'ePM 12', serial: 'SN-MED-9921', location: 'UCI', sublocation: 'Cama 4', custodian: 'Dra. María Torres', frequency: 'Semestral', pmFrequency: 'Semestral', startDate: '2026-01-15', lastPmDate: '2026-01-15', nextPmDate: '2026-07-15', status: 'Operativo' },
-                { id: 'MED-002', code: 'MED-002', name: 'Desfibrilador Bifásico', category: 'MED', brand: 'Zoll', model: 'R Series', serial: 'SN-ZOL-4410', location: 'Emergencias', sublocation: 'Sala de Shock / Reanimación', custodian: 'Dr. Carlos Mendoza', frequency: 'Trimestral', pmFrequency: 'Trimestral', startDate: '2026-01-10', lastPmDate: '2026-01-10', nextPmDate: '2026-04-10', status: 'Operativo' },
-                { id: 'MEC-001', code: 'MEC-001', name: 'Chiller de Agua Helada', category: 'MEC', brand: 'Carrier', model: '30XA', serial: 'SN-CAR-8820', location: 'Cuarto de Máquinas', sublocation: 'Área Climatización #1', custodian: 'Ing. Roberto Silva', frequency: 'Mensual', pmFrequency: 'Mensual', startDate: '2026-01-05', lastPmDate: '2026-01-05', nextPmDate: '2026-02-05', status: 'Operativo' },
-                { id: 'MEC-002', code: 'MEC-002', name: 'Compresor de Aire Médico', category: 'MEC', brand: 'Atlas Copco', model: 'SF4+', serial: 'SN-ATL-1102', location: 'Subsuelo 1', sublocation: 'Central de Gases Medicinales', custodian: 'Ing. Roberto Silva', frequency: 'Semestral', pmFrequency: 'Semestral', startDate: '2026-04-12', lastPmDate: '2026-04-12', nextPmDate: '2026-10-12', status: 'En Mantenimiento' }
+                { id: 'MED-001', code: 'MED-001', name: 'Monitor de Signos Vitales', category: 'MED', brand: 'Mindray', model: 'ePM 12', serial: 'SN-MED-9921', location: 'UCI', sublocation: 'Cama 4', custodian: 'Dra. María Torres', frequency: 'Semestral', pmFrequency: 'Semestral', startDate: '2026-01-15', lastPmDate: '2026-01-15', nextPmDate: '2026-07-15', status: 'Operativo', parentAssetId: '', systemRole: '' },
+                { id: 'MED-002', code: 'MED-002', name: 'Desfibrilador Bifásico', category: 'MED', brand: 'Zoll', model: 'R Series', serial: 'SN-ZOL-4410', location: 'Emergencias', sublocation: 'Sala de Shock / Reanimación', custodian: 'Dr. Carlos Mendoza', frequency: 'Trimestral', pmFrequency: 'Trimestral', startDate: '2026-01-10', lastPmDate: '2026-01-10', nextPmDate: '2026-04-10', status: 'Operativo', parentAssetId: '', systemRole: '' },
+                { id: 'MEC-001', code: 'MEC-001', name: 'Chiller de Agua Helada', category: 'MEC', brand: 'Carrier', model: '30XA', serial: 'SN-CAR-8820', location: 'Cuarto de Máquinas', sublocation: 'Área Climatización #1', custodian: 'Ing. Roberto Silva', frequency: 'Mensual', pmFrequency: 'Mensual', startDate: '2026-01-05', lastPmDate: '2026-01-05', nextPmDate: '2026-02-05', status: 'Operativo', parentAssetId: '', systemRole: 'Sistema Principal' },
+                { id: 'MEC-002', code: 'MEC-002', name: 'Compresor de Aire Médico', category: 'MEC', brand: 'Atlas Copco', model: 'SF4+', serial: 'SN-ATL-1102', location: 'Subsuelo 1', sublocation: 'Central de Gases Medicinales', custodian: 'Ing. Roberto Silva', frequency: 'Semestral', pmFrequency: 'Semestral', startDate: '2026-04-12', lastPmDate: '2026-04-12', nextPmDate: '2026-10-12', status: 'En Mantenimiento', parentAssetId: '', systemRole: '' }
             ],
             workOrders: [
                 {
@@ -1776,6 +1812,57 @@
             return loc || sub || 'N/A';
         }
 
+        // =========================================================================
+        // JERARQUÍA DE FAMILIAS / SISTEMAS DE EQUIPOS (PADRE <-> SUB-EQUIPOS)
+        // =========================================================================
+        function getDirectChildrenAssets(assetId) {
+            return state.assets.filter(a => String(a.parentAssetId || '') === String(assetId));
+        }
+
+        function getAllDescendantAssets(assetId, visited = new Set()) {
+            const result = [];
+            visited.add(String(assetId));
+            const children = getDirectChildrenAssets(assetId);
+            for (const c of children) {
+                if (!visited.has(String(c.id))) {
+                    result.push(c);
+                    result.push(...getAllDescendantAssets(c.id, visited));
+                }
+            }
+            return result;
+        }
+
+        function getAssetAncestorChain(asset) {
+            const chain = [];
+            const visited = new Set([String(asset?.id || '')]);
+            let curr = asset;
+            while (curr && curr.parentAssetId) {
+                const pid = String(curr.parentAssetId);
+                if (visited.has(pid)) break;
+                visited.add(pid);
+                const parent = state.assets.find(a => String(a.id) === pid || String(a.code) === pid);
+                if (!parent) break;
+                chain.unshift(parent);
+                curr = parent;
+            }
+            return chain;
+        }
+
+        function formatAssetFamilySummary(asset) {
+            if (!asset) return '';
+            const ancestors = getAssetAncestorChain(asset);
+            const children = getDirectChildrenAssets(asset.id);
+            if (ancestors.length > 0) {
+                const path = ancestors.map(p => `${p.code} (${p.name})`).join(' → ');
+                return `Pertenece a: ${path}${asset.systemRole ? ` [${asset.systemRole}]` : ''}`;
+            }
+            if (children.length > 0) {
+                const total = getAllDescendantAssets(asset.id).length;
+                return `Sistema Principal (${total} ${total === 1 ? 'componente' : 'componentes'})`;
+            }
+            return '';
+        }
+
         function normalizeFrequencyName(freq) {
             const f = String(freq || '').toLowerCase().trim();
             if (f.includes('mensual') || f.includes('30')) return 'Mensual';
@@ -1807,6 +1894,8 @@
                 a.id = cleanId;
                 if (!a.code) a.code = cleanId;
                 if (a.sublocation === undefined || a.sublocation === null) a.sublocation = '';
+                if (a.parentAssetId === undefined || a.parentAssetId === null) a.parentAssetId = '';
+                if (a.systemRole === undefined || a.systemRole === null) a.systemRole = '';
                 const rawFreq = a.frequency || a.pmFrequency || 'Trimestral';
                 a.frequency = normalizeFrequencyName(rawFreq);
                 a.pmFrequency = a.frequency;
@@ -1815,6 +1904,12 @@
                 a.lastPmDate = a.lastPmDate || a.startDate;
                 if (a.status === 'Mantenimiento') a.status = 'En Mantenimiento';
                 else if (!a.status) a.status = 'Operativo';
+            });
+            const validIds = new Set(state.assets.map(a => String(a.id)));
+            state.assets.forEach(a => {
+                if (a.parentAssetId && (String(a.parentAssetId) === String(a.id) || !validIds.has(String(a.parentAssetId)))) {
+                    a.parentAssetId = '';
+                }
             });
             if (!Array.isArray(state.workOrders)) state.workOrders = [];
             state.workOrders.forEach((wo, idx) => {
@@ -2117,7 +2212,7 @@
                 localStorage.setItem('cmms_rtdb_url', url);
             }
             if (!url) {
-                showToast('Configure primero la URL de Firebase en el engranaje (⚙️)', 'warning');
+                showToast('Configure primero la URL de Firebase en el botón Descargar', 'warning');
                 openCloudConfigModal();
                 return;
             }
@@ -2425,6 +2520,7 @@
                 ? latestClosedWo.technician
                 : (asset.technician || (state.currentUser && state.currentUser.name) || asset.custodian || 'N/A');
             const subloc = ((latestClosedWo && latestClosedWo.sublocation) || asset.sublocation || '').trim();
+            const familyInfo = formatAssetFamilySummary(asset);
             const lines = [
                 'HOSPITAL GENERAL PUYO',
                 `Equipo: ${asset.code || ''} - ${asset.name || ''}`,
@@ -2433,6 +2529,7 @@
                 `Ubicacion: ${asset.location || 'N/A'}`
             ];
             if (subloc) lines.push(`Sububicacion: ${subloc}`);
+            if (familyInfo) lines.push(`Sistema: ${familyInfo}`);
             lines.push(
                 `Fecha Mant.: ${lastMaintDate}`,
                 `Prox. Mant.: ${nextMaintDate}`,
@@ -2483,6 +2580,18 @@
                 const curr = locSel.value;
                 locSel.innerHTML = `<option value="">Todas las Áreas</option>` + locations.map(l => `<option value="${l}">${l}</option>`).join('');
                 locSel.value = curr;
+            }
+            const famSel = document.getElementById('asset-filter-family');
+            if (famSel) {
+                const currFam = famSel.value;
+                const parentSystems = state.assets.filter(a => getDirectChildrenAssets(a.id).length > 0);
+                famSel.innerHTML = `
+                    <option value="">🔗 Todas las Familias / Sistemas</option>
+                    <option value="__PARENTS_ONLY__">🏛️ Solo Sistemas Principales (${parentSystems.length})</option>
+                    <option value="__CHILDREN_ONLY__">🔩 Solo Sub-equipos / Componentes</option>
+                    ${parentSystems.map(p => `<option value="FAMILY:${p.id}">📂 ${p.code} — ${p.name} (${getAllDescendantAssets(p.id).length} comp.)</option>`).join('')}
+                `;
+                if ([...famSel.options].some(o => o.value === currFam)) famSel.value = currFam;
             }
             const woLocSel = document.getElementById('wo-filter-location');
             if (woLocSel) {
@@ -2752,6 +2861,7 @@
             const search = (document.getElementById('asset-search-input')?.value || '').toLowerCase().trim();
             const cat = document.getElementById('asset-filter-category')?.value || '';
             const loc = document.getElementById('asset-filter-location')?.value || '';
+            const fam = document.getElementById('asset-filter-family')?.value || '';
             const isCustodian = state.currentUserRole === 'CUSTODIAN';
 
             const now = new Date();
@@ -2760,8 +2870,15 @@
             const filtered = state.assets.filter(a => {
                 if (cat && a.category !== cat) return false;
                 if (loc && (a.location || '').trim() !== loc) return false;
+                if (fam === '__PARENTS_ONLY__' && getDirectChildrenAssets(a.id).length === 0) return false;
+                if (fam === '__CHILDREN_ONLY__' && !(a.parentAssetId || '').trim()) return false;
+                if (fam.startsWith('FAMILY:')) {
+                    const rootId = fam.slice(7);
+                    const familyIds = new Set([rootId, ...getAllDescendantAssets(rootId).map(d => String(d.id))]);
+                    if (!familyIds.has(String(a.id))) return false;
+                }
                 if (search) {
-                    const hay = `${a.code} ${a.name} ${a.brand} ${a.model} ${a.serial} ${a.location} ${a.sublocation || ''} ${a.custodian}`.toLowerCase();
+                    const hay = `${a.code} ${a.name} ${a.brand} ${a.model} ${a.serial} ${a.location} ${a.sublocation || ''} ${a.systemRole || ''} ${a.custodian}`.toLowerCase();
                     if (!hay.includes(search)) return false;
                 }
                 return true;
@@ -2821,6 +2938,28 @@
                     </div>
                 ` : '';
 
+                const ancestors = getAssetAncestorChain(a);
+                const directKids = getDirectChildrenAssets(a.id);
+                const totalKids = getAllDescendantAssets(a.id).length;
+                let familyBadgesHtml = '';
+                if (ancestors.length > 0) {
+                    const directParent = ancestors[ancestors.length - 1];
+                    familyBadgesHtml += `
+                        <div onclick="openLifeSheetModal('${directParent.id}')" class="mt-1 cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 rounded-md text-[10px] font-semibold text-indigo-900 transition" title="Ver sistema padre">
+                            <i class="fa-solid fa-turn-up fa-rotate-90 text-indigo-600"></i>
+                            <span>Parte de: <strong>${directParent.code}</strong>${a.systemRole ? ` (${a.systemRole})` : ''}</span>
+                        </div>
+                    `;
+                }
+                if (directKids.length > 0) {
+                    familyBadgesHtml += `
+                        <div onclick="openLifeSheetModal('${a.id}')" class="mt-1 cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 bg-purple-50 hover:bg-purple-100 border border-purple-300 rounded-md text-[10px] font-bold text-purple-900 transition" title="Ver componentes del sistema">
+                            <i class="fa-solid fa-diagram-project text-purple-600"></i>
+                            <span>Sistema (${totalKids} ${totalKids === 1 ? 'comp.' : 'comps.'})</span>
+                        </div>
+                    `;
+                }
+
                 const statusColors = {
                     'Operativo': 'bg-emerald-100 text-emerald-800',
                     'No Operativo': 'bg-rose-100 text-rose-800',
@@ -2850,6 +2989,7 @@
                     <td class="pl-2 pr-1 py-2 w-1 font-bold text-slate-900 whitespace-nowrap">${alarmDot}${a.code}</td>
                     <td class="px-2 py-2">
                         <div class="font-semibold text-slate-800 leading-snug">${a.name}</div>
+                        ${familyBadgesHtml}
                         ${emergencyBanner}
                         ${qrReadyBadge}
                     </td>
@@ -2879,13 +3019,48 @@
             }).join('');
         };
 
+        function populateParentAssetSelector(excludeId = '') {
+            const sel = document.getElementById('asset-parent-id');
+            if (!sel) return;
+            const forbidden = new Set();
+            if (excludeId) {
+                forbidden.add(String(excludeId));
+                getAllDescendantAssets(excludeId).forEach(d => forbidden.add(String(d.id)));
+            }
+            const candidates = state.assets.filter(a => !forbidden.has(String(a.id)));
+            sel.innerHTML = `<option value="">-- Equipo Independiente / Sistema Principal --</option>` +
+                candidates.map(a => `<option value="${a.id}">${a.code} — ${a.name} (${formatFullLocation(a)})</option>`).join('');
+        }
+
         window.openAssetModal = function() {
             document.getElementById('asset-form').reset();
             document.getElementById('asset-edit-id').value = '';
             document.getElementById('asset-sublocation').value = '';
+            document.getElementById('asset-system-role').value = '';
+            populateParentAssetSelector('');
+            document.getElementById('asset-parent-id').value = '';
             document.getElementById('asset-modal-title').textContent = 'Registrar Nuevo Equipo';
             document.getElementById('asset-start-date').value = new Date().toISOString().split('T')[0];
             openModal('asset-modal');
+        };
+
+        window.openNewSubAssetForParent = function(parentId) {
+            if (state.currentUserRole === 'CUSTODIAN') {
+                showToast('🔒 Permiso denegado: Solo el Administrador o Técnico pueden registrar sub-equipos.', 'error');
+                return;
+            }
+            const parent = state.assets.find(a => String(a.id) === String(parentId) || String(a.code) === String(parentId));
+            closeModal('life-sheet-modal');
+            openAssetModal();
+            if (parent) {
+                document.getElementById('asset-parent-id').value = parent.id;
+                document.getElementById('asset-category').value = parent.category || 'MEC';
+                document.getElementById('asset-location').value = parent.location || '';
+                document.getElementById('asset-sublocation').value = parent.sublocation || '';
+                document.getElementById('asset-custodian').value = parent.custodian || '';
+                document.getElementById('asset-frequency').value = normalizeFrequencyName(parent.frequency || 'Trimestral');
+                document.getElementById('asset-modal-title').textContent = `Registrar Sub-equipo en Sistema: ${parent.code} — ${parent.name}`;
+            }
         };
 
         window.editAsset = function(id) {
@@ -2909,6 +3084,9 @@
             document.getElementById('asset-custodian').value = a.custodian || '';
             document.getElementById('asset-frequency').value = normalizeFrequencyName(a.frequency || a.pmFrequency || 'Trimestral');
             document.getElementById('asset-start-date').value = a.startDate || a.lastPmDate || '2026-01-15';
+            populateParentAssetSelector(a.id);
+            document.getElementById('asset-parent-id').value = a.parentAssetId || '';
+            document.getElementById('asset-system-role').value = a.systemRole || '';
             document.getElementById('asset-modal-title').textContent = `Editar Equipo: ${a.code} — ${a.name}`;
             openModal('asset-modal');
         };
@@ -2916,12 +3094,16 @@
         window.deleteAsset = function(id) {
             const target = state.assets.find(a => String(a.id) === String(id) || String(a.code) === String(id));
             if (!target) return;
+            const children = getDirectChildrenAssets(target.id);
+            const childNote = children.length > 0 ? ` Sus ${children.length} sub-equipos pasarán a quedar como equipos independientes.` : '';
             showConfirm(
                 'Eliminar Equipo',
-                `¿Está seguro de eliminar el activo "${target.code} - ${target.name}" y todas sus órdenes asociadas?`,
+                `¿Está seguro de eliminar el activo "${target.code} - ${target.name}" y todas sus órdenes asociadas?${childNote}`,
                 () => {
+                    children.forEach(c => { c.parentAssetId = ''; });
                     state.assets = state.assets.filter(a => String(a.id) !== String(target.id));
                     state.workOrders = state.workOrders.filter(w => String(w.assetId) !== String(target.id) && String(w.assetId) !== String(target.code));
+                    qrDataUrlCache.clear();
                     refreshAllViews();
                     window.pushStateToCloud();
                     showToast(`Equipo ${target.code} eliminado permanentemente`, 'info');
@@ -2936,6 +3118,8 @@
             let code = document.getElementById('asset-code').value.trim() || `${cat}-${state.assets.length + 1}`;
             const freq = normalizeFrequencyName(document.getElementById('asset-frequency').value);
             const startDate = document.getElementById('asset-start-date').value;
+            const parentAssetId = (document.getElementById('asset-parent-id')?.value || '').trim();
+            const systemRole = (document.getElementById('asset-system-role')?.value || '').trim();
 
             const payload = {
                 id: editId || code, code,
@@ -2947,7 +3131,9 @@
                 location: document.getElementById('asset-location').value.trim(),
                 sublocation: document.getElementById('asset-sublocation').value.trim(),
                 custodian: document.getElementById('asset-custodian').value.trim(),
-                frequency: freq, pmFrequency: freq, startDate, lastPmDate: startDate
+                frequency: freq, pmFrequency: freq, startDate, lastPmDate: startDate,
+                parentAssetId: parentAssetId === String(editId || code) ? '' : parentAssetId,
+                systemRole
             };
             payload.nextPmDate = computeNextMaintenanceDate(payload);
 
@@ -2975,7 +3161,7 @@
             openModal('bulk-import-modal');
         };
         window.downloadAssetTemplate = function() {
-            const csv = 'Codigo,Nombre,Categoria,Marca,Modelo,Serie,Ubicacion,Sububicacion,Custodio,Frecuencia,FechaInicio\nMED-105,Bomba de Infusion,MED,B.Braun,Space,SN-01,UCI,Cama 2,Dra. Maria Torres,Trimestral,2026-02-01';
+            const csv = 'Codigo,Nombre,Categoria,Marca,Modelo,Serie,Ubicacion,Sububicacion,Custodio,Frecuencia,FechaInicio,CodigoPadre,RolSistema\nMEC-200,Central Aire Neumatico,MEC,Atlas Copco,Central,SN-CEN-01,Subsuelo 1,Cuarto Compresores,Ing. Juan Villagomez,Trimestral,2026-02-01,,Sistema Principal\nMEC-201,Motocompresor #1,MEC,Atlas Copco,SF4+,SN-MC-01,Subsuelo 1,Cuarto Compresores,Ing. Juan Villagomez,Trimestral,2026-02-01,MEC-200,Motocompresor #1';
             const blob = new Blob([csv], { type: 'text/csv' });
             const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Plantilla.csv'; a.click();
         };
@@ -3028,13 +3214,16 @@
                     const custodian = hasSublocColumn ? (cols[8] || 'Por asignar') : (cols[7] || 'Por asignar');
                     const rawFreq = hasSublocColumn ? (cols[9] || 'Trimestral') : (cols[8] || 'Trimestral');
                     const startDate = (hasSublocColumn ? cols[10] : cols[9]) || '2026-01-15';
+                    const parentAssetId = (hasSublocColumn ? (cols[11] || '') : (cols[10] || '')).trim();
+                    const systemRole = (hasSublocColumn ? (cols[12] || '') : (cols[11] || '')).trim();
                     const freq = normalizeFrequencyName(rawFreq);
 
                     const candidate = {
                         id: code, code, name: cols[1], category: cols[2] || 'MED', brand: cols[3] || 'Genérico',
                         model: cols[4] || 'Std', serial, location: cols[6] || 'UCI', sublocation,
                         custodian, frequency: freq, pmFrequency: freq,
-                        startDate, lastPmDate: startDate, status: 'Operativo'
+                        startDate, lastPmDate: startDate, status: 'Operativo',
+                        parentAssetId, systemRole
                     };
                     candidate.nextPmDate = computeNextMaintenanceDate(candidate);
 
@@ -3065,6 +3254,7 @@
 
                 if (duplicateItems.length === 0) {
                     cleanItems.forEach(item => state.assets.push(item));
+                    ensureAssetIntegrity();
                     qrDataUrlCache.clear();
                     refreshAllViews();
                     window.pushStateToCloud();
@@ -3158,6 +3348,7 @@
                 }
             });
 
+            ensureAssetIntegrity();
             logAudit(`Carga masiva CSV: ${added} agregados, ${updated} actualizados, ${skipped} repetidos omitidos`);
             qrDataUrlCache.clear();
             refreshAllViews();
@@ -3181,7 +3372,7 @@
             const currentVal = preserveAssetId || sel.value;
             const filtered = state.assets.filter(a => {
                 if (locFilter && (a.location || '').trim() !== locFilter) return false;
-                if (searchFilter && !`${a.code} ${a.name} ${a.brand} ${a.model} ${a.serial} ${a.sublocation || ''}`.toLowerCase().includes(searchFilter)) return false;
+                if (searchFilter && !`${a.code} ${a.name} ${a.brand} ${a.model} ${a.serial} ${a.sublocation || ''} ${a.systemRole || ''}`.toLowerCase().includes(searchFilter)) return false;
                 return true;
             });
             sel.innerHTML = filtered.length === 0
@@ -3298,6 +3489,18 @@
                 subInput.value = asset ? (asset.sublocation || '') : '';
             }
 
+            const famBanner = document.getElementById('wo-asset-family-banner');
+            const famText = document.getElementById('wo-asset-family-text');
+            const famSummary = asset ? formatAssetFamilySummary(asset) : '';
+            if (famBanner && famText) {
+                if (famSummary) {
+                    famBanner.classList.remove('hidden');
+                    famText.innerHTML = `<i class="fa-solid fa-diagram-project text-indigo-600 mr-1.5"></i> Familia / Sistema: <strong>${famSummary}</strong>`;
+                } else {
+                    famBanner.classList.add('hidden');
+                }
+            }
+
             const finalStatusSel = document.getElementById('wo-final-asset-status');
             if (!editId && finalStatusSel && asset) {
                 const mappedStatus = asset.status === 'Fuera de Servicio' ? 'No Operativo' : (asset.status || 'Operativo');
@@ -3392,6 +3595,7 @@
             document.getElementById('wo-edit-id').value = wo.id;
             const asset = state.assets.find(a => String(a.id) === String(wo.assetId) || String(a.code) === String(wo.assetId));
             if (asset) document.getElementById('wo-asset-select').value = asset.id;
+            onWoAssetSelected();
             const locDisp = document.getElementById('wo-asset-location-display');
             const subInput = document.getElementById('wo-sublocation');
             if (locDisp) locDisp.value = asset ? (asset.location || 'Sin ubicación') : '';
@@ -3630,7 +3834,7 @@
             printQrSheetForAssets(matching.map(a => a.id));
         };
 
-        // --- IMPRIMIR ÓRDENES DE TRABAJO POR UBICACIÓN (1 O MÁS UBICACIONES) ---
+        // --- IMPRIMIR ÓRDENES DE TRABAJO POR UBICACIÓN ---
         function getMatchingWorkOrdersByLocation(locationName, statusFilter = '') {
             const visibleWos = getVisibleWorkOrders();
             return visibleWos.filter(wo => {
@@ -4115,6 +4319,51 @@
             const qrUrl = generateQrDataUrl(buildAssetQrPayload(a), 140);
             const nextDate = computeNextMaintenanceDate(a);
 
+            const ancestors = getAssetAncestorChain(a);
+            const directChildren = getDirectChildrenAssets(a.id);
+            const isCustodian = state.currentUserRole === 'CUSTODIAN';
+
+            let familyTreeHtml = '';
+            if (ancestors.length > 0 || directChildren.length > 0 || !isCustodian) {
+                const ancestorPathHtml = ancestors.length > 0
+                    ? `<div class="text-xs text-indigo-900 bg-white p-2.5 rounded-xl border border-indigo-200 flex flex-wrap items-center gap-1.5">
+                        <span class="font-bold text-indigo-700"><i class="fa-solid fa-sitemap mr-1"></i> Jerarquía Superior:</span>
+                        ${ancestors.map(p => `<button type="button" onclick="openLifeSheetModal('${p.id}')" class="px-2 py-0.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 rounded-lg font-bold transition">${p.code} — ${p.name}</button>`).join('<span class="text-slate-400">→</span>')}
+                        <span class="text-slate-400">→</span>
+                        <span class="px-2 py-0.5 bg-indigo-600 text-white rounded-lg font-bold">${a.code} (Actual)</span>
+                       </div>`
+                    : '';
+
+                const childrenCardsHtml = directChildren.length > 0
+                    ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${directChildren.map(c => {
+                            const grandKids = getAllDescendantAssets(c.id).length;
+                            const stColor = c.status === 'Operativo' ? 'bg-emerald-100 text-emerald-800' : (c.status === 'En Mantenimiento' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800');
+                            return `<div onclick="openLifeSheetModal('${c.id}')" class="cursor-pointer p-2.5 bg-white hover:bg-indigo-50/80 border border-indigo-200 rounded-xl flex items-center justify-between gap-2 transition">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-xs text-slate-900 truncate">${c.code} — ${c.name}</div>
+                                    <div class="text-[11px] text-slate-500 truncate">${c.systemRole ? `Rol: <strong>${c.systemRole}</strong> • ` : ''}Serie: ${c.serial}${grandKids > 0 ? ` • <strong>+${grandKids} sub-comp.</strong>` : ''}</div>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${stColor}">${c.status}</span>
+                            </div>`;
+                        }).join('')}
+                       </div>`
+                    : `<p class="text-[11px] text-indigo-800/80">Este equipo aún no tiene sub-equipos vinculados directamente.</p>`;
+
+                familyTreeHtml = `
+                    <div class="bg-indigo-50/70 p-4 rounded-2xl border border-indigo-200 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-950 flex items-center gap-1.5">
+                                <i class="fa-solid fa-diagram-project text-indigo-600"></i> Familia / Sistema de Equipos (${directChildren.length} componentes directos)
+                            </h4>
+                            ${!isCustodian ? `<button type="button" onclick="openNewSubAssetForParent('${a.id}')" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-[11px] font-bold shadow-sm transition">+ Agregar Sub-equipo</button>` : ''}
+                        </div>
+                        ${ancestorPathHtml}
+                        ${childrenCardsHtml}
+                    </div>
+                `;
+            }
+
             document.getElementById('ls-title').textContent = `Hoja de Vida Institucional: ${a.code} — ${a.name}`;
             
             document.getElementById('ls-content').innerHTML = `
@@ -4138,12 +4387,14 @@
                         <div><span class="text-slate-400 block">Último Mantenimiento:</span><strong>${getLastMaintenanceDate(a)}</strong></div>
                         <div><span class="text-slate-400 block">Próximo Mantenimiento:</span><strong class="text-emerald-700">${nextDate} (${a.frequency})</strong></div>
                         <div><span class="text-slate-400 block">Estado Actual:</span><strong>${a.status}</strong></div>
+                        <div class="col-span-2"><span class="text-slate-400 block">Familia / Sistema:</span><strong class="text-indigo-800">${formatAssetFamilySummary(a) || 'Equipo Independiente'}</strong></div>
                     </div>
                     <div class="flex flex-col items-center justify-center bg-white p-3 rounded-xl border border-slate-200">
                         <img src="${qrUrl}" alt="QR" class="w-28 h-28 object-contain" />
                         <span class="text-[10px] font-bold text-slate-500 mt-1">${a.code}</span>
                     </div>
                 </div>
+                ${familyTreeHtml}
                 <div class="mt-4">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Historial Cronológico de Intervenciones (${history.length})</h4>
                     <div class="overflow-x-auto border border-slate-200 rounded-xl">
@@ -4284,7 +4535,7 @@
             const rows = list.map(a => `
                 <tr>
                     <td><strong>${a.code}</strong></td>
-                    <td>${a.name}</td>
+                    <td>${a.name}${formatAssetFamilySummary(a) ? `<br><span style="font-size:7pt;color:#3730a3;">${formatAssetFamilySummary(a)}</span>` : ''}</td>
                     <td>${a.category}</td>
                     <td>${a.brand} / ${a.model}</td>
                     <td>${a.serial}</td>
@@ -4307,7 +4558,7 @@
                 <h1>HOSPITAL GENERAL PUYO — INVENTARIO DE ACTIVOS (${list.length} EQUIPOS)</h1>
                 <p>Fecha de emisión: ${new Date().toLocaleString()}</p>
                 <table>
-                    <thead><tr><th>Código</th><th>Equipo</th><th>Cat.</th><th>Marca/Mod</th><th>Serie</th><th>Ubicación / Sububicación</th><th>Custodio</th><th>Próx. Mant.</th><th>Estado</th></tr></thead>
+                    <thead><tr><th>Código</th><th>Equipo / Familia</th><th>Cat.</th><th>Marca/Mod</th><th>Serie</th><th>Ubicación / Sububicación</th><th>Custodio</th><th>Próx. Mant.</th><th>Estado</th></tr></thead>
                     <tbody>${rows}</tbody>
                 </table>
             `);
@@ -4375,6 +4626,15 @@
                 ? `<tr><td colspan="5" style="text-align:center;">Sin intervenciones registradas</td></tr>`
                 : history.map(h => `<tr><td>${h.id}</td><td>${h.date || h.dateCreated}</td><td>${h.type}</td><td>${h.technician}</td><td>${h.description} / ${h.workDone || ''}</td></tr>`).join('');
 
+            const children = getDirectChildrenAssets(a.id);
+            const childrenTableHtml = children.length > 0
+                ? `<h3 style="margin-top:14px;color:#0c2340;">COMPONENTES / SUB-EQUIPOS DEL SISTEMA (${children.length})</h3>
+                   <table>
+                       <thead><tr><th>Código</th><th>Componente</th><th>Rol en Sistema</th><th>Marca/Mod</th><th>Serie</th><th>Estado</th></tr></thead>
+                       <tbody>${children.map(c => `<tr><td>${c.code}</td><td>${c.name}</td><td>${c.systemRole || 'Componente'}</td><td>${c.brand}/${c.model}</td><td>${c.serial}</td><td>${c.status}</td></tr>`).join('')}</tbody>
+                   </table>`
+                : '';
+
             openPrintWindow(`Hoja de Vida ${a.code}`, `
                 <style>
                     @page { size: A4 portrait; margin: 12mm; }
@@ -4395,8 +4655,10 @@
                     <tr><td><strong>Código:</strong> ${a.code}</td><td><strong>Equipo:</strong> ${a.name}</td><td><strong>Categoría:</strong> ${a.category}</td></tr>
                     <tr><td><strong>Marca / Modelo:</strong> ${a.brand} / ${a.model}</td><td><strong>Serie:</strong> ${a.serial}</td><td><strong>Estado:</strong> ${a.status}</td></tr>
                     <tr><td><strong>Ubicación:</strong> ${a.location}</td><td><strong>Sububicación:</strong> ${(a.sublocation || '').trim() || 'No especificada'}</td><td><strong>Custodio:</strong> ${a.custodian}</td></tr>
+                    <tr><td colspan="3"><strong>Familia / Sistema:</strong> ${formatAssetFamilySummary(a) || 'Equipo Independiente'}</td></tr>
                     <tr><td colspan="3"><strong>Próximo Mantenimiento Programado:</strong> ${computeNextMaintenanceDate(a)} (${formatFrequencyLabel(a.frequency)})</td></tr>
                 </table>
+                ${childrenTableHtml}
                 <h3 style="margin-top:14px;color:#0c2340;">HISTORIAL DE ÓRDENES DE TRABAJO</h3>
                 <table>
                     <thead><tr><th>Nº OT</th><th>Fecha</th><th>Tipo</th><th>Técnico</th><th>Detalle Técnico</th></tr></thead>
@@ -4408,6 +4670,7 @@
         function buildSingleWorkOrderPageHtml(wo, isLastPage = true) {
             const asset = state.assets.find(a => String(a.id) === String(wo.assetId) || String(a.code) === String(wo.assetId)) || { code: wo.assetId, name: 'Equipo Desconocido', brand: 'N/A', model: 'N/A', serial: 'N/A', location: 'N/A', sublocation: '', custodian: 'N/A', status: 'Operativo' };
             const effectiveSub = ((wo.sublocation !== undefined && wo.sublocation !== '') ? wo.sublocation : (asset.sublocation || '')).trim();
+            const familySummary = formatAssetFamilySummary(asset);
             const displayStatus = wo.finalAssetStatus || asset.status || 'Operativo';
             const qrUrl = generateQrDataUrl(buildAssetQrPayload(asset, wo), 130);
 
@@ -4465,6 +4728,7 @@
                             <td class="label">Sububicación Exacta:</td>
                             <td>${effectiveSub || 'No especificada'}</td>
                         </tr>
+                        ${familySummary ? `<tr><td class="label">Familia / Sistema:</td><td colspan="3"><strong>${familySummary}</strong></td></tr>` : ''}
                         <tr>
                             <td class="label">Custodio Responsable:</td>
                             <td colspan="3">${asset.custodian}</td>
@@ -4665,27 +4929,27 @@
                         const effectiveStatus = (latestClosedWo && latestClosedWo.finalAssetStatus) ? latestClosedWo.finalAssetStatus : (a.status || 'Operativo');
                         const band = getQrStatusBandStyle(effectiveStatus);
                         return `
-                        <div style="border:1px solid #000;border-radius:2mm;padding:1.6mm;display:flex;flex-direction:column;justify-content:space-between;font-size:5pt;line-height:1.14;box-sizing:border-box;">
+                        <div style="border:1px solid #000;border-radius:2mm;padding:1.2mm 1.4mm;display:flex;flex-direction:column;justify-content:space-between;font-size:4.8pt;line-height:1.12;box-sizing:border-box;">
                             <div>
-                                <div style="background:#0c2340;color:#fff;font-weight:bold;text-align:center;padding:0.7mm;font-size:4.7pt;letter-spacing:0.2px;">HOSPITAL GENERAL PUYO</div>
-                                <div style="background:${band.bg};color:${band.color};font-weight:bold;text-align:center;padding:0.5mm;font-size:4.6pt;letter-spacing:0.4px;margin-top:0.5mm;border-radius:0.6mm;">${band.label}</div>
+                                <div style="background:#0c2340;color:#fff;font-weight:bold;text-align:center;padding:0.55mm;font-size:4.5pt;letter-spacing:0.2px;">HOSPITAL GENERAL PUYO</div>
+                                <div style="background:${band.bg};color:${band.color};font-weight:bold;text-align:center;padding:0.45mm;font-size:4.4pt;letter-spacing:0.4px;margin-top:0.4mm;border-radius:0.6mm;">${band.label}</div>
                             </div>
-                            <div style="display:flex;gap:1.6mm;align-items:center;">
-                                <img src="${generateQrDataUrl(qrPayload, 140)}" style="width:16.5mm;height:16.5mm;flex-shrink:0;" />
-                                <div style="overflow:hidden;">
-                                    <strong style="font-size:7pt;display:block;">${a.code}</strong>
+                            <div style="display:flex;gap:1.4mm;align-items:center;">
+                                <img src="${generateQrDataUrl(qrPayload, 260)}" style="width:22mm;height:22mm;flex-shrink:0;image-rendering:pixelated;image-rendering:crisp-edges;" />
+                                <div style="overflow:hidden;min-width:0;line-height:1.18;">
+                                    <strong style="font-size:6.6pt;display:block;margin-bottom:0.4mm;">${a.code}</strong>
                                     <span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>Marca:</strong> ${a.brand}</span>
                                     <span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>Mod.:</strong> ${a.model}</span>
                                     <span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>Serie:</strong> ${a.serial}</span>
                                 </div>
                             </div>
-                            <div style="font-size:4.9pt;border-top:1px solid #ccc;padding-top:0.6mm;">
+                            <div style="font-size:4.7pt;border-top:1px solid #ccc;padding-top:0.5mm;">
                                 <div style="font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.name}</div>
                                 <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>Ubic.:</strong> ${formatFullLocation(a, latestClosedWo)}</div>
                                 <div><strong>Mant.:</strong> ${lastMaint} | <strong>Próx.:</strong> ${nextMaint}</div>
                                 <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>Téc.:</strong> ${techName}</div>
                             </div>
-                            <div style="height:7.5mm;border:1px solid #666;border-radius:1mm;display:flex;align-items:flex-end;justify-content:center;font-size:4.2pt;padding-bottom:0.6mm;">FIRMA TÉCNICO / CONTROL</div>
+                            <div style="height:6mm;border:1px solid #666;border-radius:1mm;display:flex;align-items:flex-end;justify-content:center;font-size:4pt;padding-bottom:0.4mm;">FIRMA TÉCNICO / CONTROL</div>
                         </div>`;
                     }).join('')}
                 </div>
@@ -4740,7 +5004,6 @@
             try {
                 await stopActiveQrScanner();
 
-                // 1. Forzar el diálogo nativo de permisos del navegador/celular
                 if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
                     let testStream = null;
                     try {
@@ -4753,7 +5016,6 @@
                     }
                 }
 
-                // 2. Listar cámaras disponibles y elegir la trasera por defecto
                 const cameras = await Html5Qrcode.getCameras();
                 if (!cameras || cameras.length === 0) {
                     throw new Error('No se detectó ninguna cámara en el dispositivo.');
@@ -4897,10 +5159,11 @@
             const subMatch = String(decodedText || '').match(/Sububicacion:\s*([^\n]+)/i);
             const qrSubloc = (subMatch && subMatch[1]) ? subMatch[1].trim() : '';
             const effectiveSub = (asset.sublocation || qrSubloc || '').trim();
+            const familySummary = formatAssetFamilySummary(asset);
 
             if (titleEl) titleEl.textContent = `${asset.code} — ${asset.name}`;
             if (metaEl) {
-                metaEl.innerHTML = `<strong>Marca/Mod.:</strong> ${asset.brand} ${asset.model} • <strong>Serie:</strong> ${asset.serial}<br><strong>Ubicación:</strong> ${asset.location}${effectiveSub ? ` • <strong>Sububicación:</strong> <span class="font-bold text-sky-900">📌 ${effectiveSub}</span>` : ''} • <strong>Estado:</strong> <span class="font-bold text-emerald-800">${asset.status}</span>`;
+                metaEl.innerHTML = `<strong>Marca/Mod.:</strong> ${asset.brand} ${asset.model} • <strong>Serie:</strong> ${asset.serial}<br><strong>Ubicación:</strong> ${asset.location}${effectiveSub ? ` • <strong>Sububicación:</strong> <span class="font-bold text-sky-900">📌 ${effectiveSub}</span>` : ''} • <strong>Estado:</strong> <span class="font-bold text-emerald-800">${asset.status}</span>${familySummary ? `<br><strong class="text-indigo-900">🔗 Sistema:</strong> <span class="text-indigo-950 font-semibold">${familySummary}</span>` : ''}`;
             }
             if (actionsRow) {
                 const primaryOtBtn = openWo
